@@ -13,24 +13,24 @@ The input is $n$ independently and identically prepared copies of an arbitrary u
 For an energy-diagonal input, the initial energy measurement, the drive and the final energy measurement give work $+1$ with probability $`p\rho_{00}`$, work $-1$ with probability $`p\rho_{11}`$, and zero with probability $`1-p`$. The label zero includes both equal-energy transitions. Require the effects $`E_\pm,E_0`$ to reproduce these probabilities on every diagonal state. For an arbitrary state require
 
 ```math
-\operatorname{Tr}\!\left[(E_+-E_-)\rho^{\otimes n}\right]=\operatorname{Tr}(D\rho).
+\mathrm{Tr}\!\left[(E_+-E_-)\rho^{\otimes n}\right]=\mathrm{Tr}(D\rho).
 ```
 
 This fixes the mean of the reported distribution on coherent inputs. The actual receiver determines higher moments. The label concerns the work on an individual system. The receiver uses the given description of the drive and presumes calibrated measurement control.
 
 ## Copy requirements
 
-Write $`n_{\min}(p)`$ for the least block size meeting both conditions. Let $`h=\lfloor n/2\rfloor`$. Every feasible block obeys $`p\geq[\binom{2h}{h}/4^h]^2`$ for $`p>0`$. In the weak-drive limit,
+Write $`n_{\min}(p)`$ for the least block size meeting both conditions. Let $`h=\lfloor n/2\rfloor`$. Every feasible block obeys $`p\geq[\binom{2h}{h}/4^h]^2`$ for $`p\gt 0`$. In the weak-drive limit,
 
 ```math
 \frac{2}{\pi}\leq\liminf_{p\downarrow0}p\,n_{\min}(p)
 \leq\limsup_{p\downarrow0}p\,n_{\min}(p)\leq\frac{\pi}{2}.
 ```
 
-Every $`0<p\leq1/128`$ admits an explicit receiver at $`n=2\lceil1/p\rceil`$. Each fixed $`C>\pi/2`$ admits an even block size $`n\sim C/p`$ for sufficiently small $p$. These receivers have nonzero-report probability $`O(\sqrt p)`$ uniformly in the input. The product of top eigenstates of $D$ has exact mean $`\sqrt p`$, so some input forces a nonzero-report probability at least $`\sqrt p`$.
+Every $`0\lt p\leq1/128`$ admits an explicit receiver at $`n=2\lceil1/p\rceil`$. Each fixed $`C\gt \pi/2`$ admits an even block size $`n\sim C/p`$ for sufficiently small $p$. These receivers have nonzero-report probability $`O(\sqrt p)`$ uniformly in the input. The product of top eigenstates of $D$ has exact mean $`\sqrt p`$, so some input forces a nonzero-report probability at least $`\sqrt p`$.
 
-At zero drive the device outputs zero using one copy. At $`p=1`$, measuring $Z$ on one copy with labels $+1$ and $-1$ is exact. For $`0<p<1`$ a two-copy receiver is possible precisely for $`1/3\leq p\leq2/3`$. The [finite optimization](spin_program.md) gives this characterization.
+At zero drive the device outputs zero using one copy. At $`p=1`$, measuring $Z$ on one copy with labels $+1$ and $-1$ is exact. For $`0\lt p\lt 1`$ a two-copy receiver is possible precisely for $`1/3\leq p\leq2/3`$. The [finite optimization](spin_program.md) gives this characterization.
 
 ## Subcritical coherence
 
-Consider the exact linear score $`p\operatorname{Tr}(Z\rho)-c\operatorname{Tr}(X\rho)`$ on all inputs, subject to exact TPM calibration. For $`n\geq2`$ and small $p$, the largest fraction $`c/s\in[0,1]`$ scales as $`\Theta(\min\{\sqrt{np},1\})`$. The [converse](converse.md) bounds every candidate linear score. The [quadratic receiver](receivers.md#quadratic-receiver) attains the order. The sharp coefficient for full recovery remains open.
+Consider the exact linear score $`p\mathrm{Tr}(Z\rho)-c\mathrm{Tr}(X\rho)`$ on all inputs, subject to exact TPM calibration. For $`n\geq2`$ and small $p$, the largest fraction $`c/s\in[0,1]`$ scales as $`\Theta(\min\{\sqrt{np},1\})`$. The [converse](converse.md) bounds every candidate linear score. The [quadratic receiver](receivers.md#quadratic-receiver) attains the order. The sharp coefficient for full recovery remains open.
