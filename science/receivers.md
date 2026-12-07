@@ -27,7 +27,7 @@ For full mean, set $`a^2=\alpha p/n`$, $`b^2=(1-\alpha)p/n^2`$ and solve $`\alph
 
 ## Spin ladder and alternating bond split
 
-Choose even $n$. In each spin-$j$ block, index the magnetic levels by $`r=j-m`$ for $`r=0,\ldots,2j`$. The magnitude of the required off-diagonal matrix element between $r$ and $`r+1`$ is
+Choose even $n$. In each block with spin $j$, index the magnetic levels by $`r=j-m`$ for $`r=0,\ldots,2j`$. The magnitude of the required off-diagonal matrix element between $r$ and $`r+1`$ is
 
 ```math
 u_r=\frac{s}{n}\sqrt{(r+1)(2j-r)},\qquad u_{-1}=u_{2j}=0 .
@@ -75,6 +75,6 @@ This uses concavity of the square roots and $`\sqrt{x+y}\leq\sqrt x+\sqrt y`$. C
 
 ## Implementing the spin receiver
 
-Apply a Schur transform to access the spin-$j$ state. A sequential Clebsch–Gordan implementation retains the current spin state and a classical representation label. The effects are identity on multiplicities, so retaining their coherences is unnecessary. The largest live spin dimension is $`n+1`$.
+Apply a Schur transform to access the state with spin $j$. A sequential Clebsch–Gordan implementation retains the current spin state and a classical representation label. The effects are identity on multiplicities, so retaining their coherences is unnecessary. The largest live spin dimension is $`n+1`$.
 
 Partition the neighbor bonds into their two alternating matchings. Choose each matching with probability $`2u_*`$, identify the two-level subspace, and measure its two balanced superpositions. For the corresponding sign, report the work label with probability equal to its bond coefficient divided by $`u_*`$. The remaining report is zero. Use a separate branch of weight $`2p+2u_*`$ for the diagonal corrections, measured in the $`j,m`$ basis and sampled with their scaled probabilities. This branch weight bounds the diagonal filler sum since $`2h_0\leq d_r`$ and $`-2\mathbb E_m h_0\leq p`$. The total branch probability is at most $`2p+6u_*\lt 1`$ in the weak regime. Every trial still consumes a whole block. This gives an ideal implementation with $`O(\log n)`$ persistent quantum memory. A gate-level finite-precision implementation would approximate the effect probabilities.

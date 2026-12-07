@@ -14,7 +14,7 @@ Let $`F_j=E_{+,j}+E_{-,j}`$. Let $`\mathcal W_m(F)`$ be the weighted average of 
 \end{aligned}
 ```
 
-There is an exact three-outcome receiver if and only if this program has value at most one. Necessity follows from the [unique symmetric mean effect](converse.md). To see why calibration gives every constraint $`\mathcal W_m(F)=p`$, write the diagonal product input probabilities as $`q^{n-k}(1-q)^k`$ for each word with $k$ ones. The degree-$n$ Bernstein basis is linearly independent, so agreement for all $q$ fixes the trace of $F$ in each layer. Sufficiency follows by taking $`E_{\pm,j}=(F_j\pm M_j)/2`$ and $`E_{0,j}=I_j-F_j`$.
+There is an exact three-outcome receiver if and only if this program has value at most one. Necessity follows from the [unique symmetric mean effect](converse.md). To see why calibration gives every constraint $`\mathcal W_m(F)=p`$, write the diagonal product input probabilities as $`q^{n-k}(1-q)^k`$ for each word with $k$ ones. The Bernstein basis of degree $n$ is linearly independent, so agreement for all $q$ fixes the trace of $F$ in each layer. Sufficiency follows by taking $`E_{\pm,j}=(F_j\pm M_j)/2`$ and $`E_{0,j}=I_j-F_j`$.
 
 With positive semidefinite multipliers $`A_j,B_j,C_j`$ and free multipliers $`y_m`$, a dual is
 
@@ -36,7 +36,7 @@ Dropping $`F\preceq I`$ gives a useful converse that still enforces the mean and
 \sup_w\|\sqrt T\,M\sqrt T\|_1\leq p .
 ```
 
-To prove this, first minimize $`\mathrm{Tr}(TF)`$ over $`F\succeq\pm M`$. Congruence by $`\sqrt T`$ bounds the trace below by the trace norm. For invertible $T$ that bound is attained by pulling back the absolute value of $`\sqrt T\,M\sqrt T`$. For singular $T$ use $`T+\varepsilon I`$ and continuity to obtain the same infimum. The feasible upper bounds on the vector of layer averages form an upper-closed convex set. It is closed because bounding all those coordinates bounds $`\mathrm{Tr}F`$, and $F$ is positive. A separating vector for a missing all-$p$ point has nonnegative entries and can be normalized to $w$. It follows that the trace-norm condition is sufficient to find $`\mathcal W_m(F)\leq p`$. Add the positive scalar shortfalls on the energy layers to attain every equality. This last step is for the relaxed problem. The full dual retains the cap $`F\preceq I`$.
+To prove this, first minimize $`\mathrm{Tr}(TF)`$ over $`F\succeq\pm M`$. Congruence by $`\sqrt T`$ bounds the trace below by the trace norm. For invertible $T$ that bound is attained by pulling back the absolute value of $`\sqrt T\,M\sqrt T`$. For singular $T$ use $`T+\varepsilon I`$ and continuity to obtain the same infimum. The feasible upper bounds on the vector of layer averages form an upper-closed convex set. It is closed because bounding all those coordinates bounds $`\mathrm{Tr}F`$, and $F$ is positive. A separating vector for a missing point whose coordinates all equal $p$ has nonnegative entries and can be normalized to $w$. It follows that the trace-norm condition is sufficient to find $`\mathcal W_m(F)\leq p`$. Add the positive scalar shortfalls on the energy layers to attain every equality. This last step is for the relaxed problem. The full dual retains the cap $`F\preceq I`$.
 
 ## Two identical copies
 
