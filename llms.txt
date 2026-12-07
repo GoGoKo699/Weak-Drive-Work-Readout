@@ -1,0 +1,21 @@
+# Weak-Drive Work Readout
+
+> A known weak qubit drive admits an exactly calibrated, unbiased work readout with an input copy budget proportional to the inverse flip probability.
+
+## Scientific account
+
+- [Model and theorems](science/model.md): source promise, work labels, exact TPM calibration, exact mean and reported bounds.
+- [Trace-norm converse](science/converse.md): symmetrized first moment, fair-sign formula and conditional coherent score.
+- [Receivers](science/receivers.md): constructive quadratic and alternating spin methods, finite budget and streaming implementation.
+- [Weak-drive asymptotics](science/asymptotics.md): geometric and exponential limits for spin weights.
+- [Spectral and bond mixture](science/hybrid_receiver.md): the improved asymptotic copy coefficient.
+- [Spin-block program](science/spin_program.md): exact finite optimization, dual, two-copy solution and the separate-energy marginal test.
+- [Related work](references/RELATED_WORK.md): same-drive no-go, two-copy receivers, and the identity-drive limit.
+
+## Learning and verification
+
+- [Learning route](learning/README.md): educational source, bridge and worked example.
+- [Milestone map](learning/MILESTONES.md): 30 conceptual targets with dependencies.
+- [Reproduction](verification/README.md): executable checks, input requirements and evidence limits.
+
+Use the three-outcome work model when drawing resource conclusions. The program for two individual energy marginals imposes additional operator constraints.

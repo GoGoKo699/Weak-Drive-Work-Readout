@@ -20,14 +20,14 @@ This fixes the mean of the reported distribution on coherent inputs. The actual 
 
 ## Copy requirements
 
-Write $`n_{\min}(p)`$ for the least block size meeting both conditions. Let $`h=\lfloor n/2\rfloor`$. Every feasible block obeys $`p\geq[\binom{2h}{h}/4^h]^2`$ for $`p\gt 0`$. In the weak-drive limit,
+Write $`n_{\min}(p)`$ for the least block size meeting both conditions. Let $`h=\lfloor n/2\rfloor`$. Every feasible block obeys $`p\gt[\binom{2h}{h}/4^h]^2`$ for $`0\lt p\lt1`$. In the weak-drive limit,
 
 ```math
 \frac{2}{\pi}\leq\liminf_{p\downarrow0}p\,n_{\min}(p)
-\leq\limsup_{p\downarrow0}p\,n_{\min}(p)\leq\frac{\pi}{2}.
+\leq\limsup_{p\downarrow0}p\,n_{\min}(p)\leq\frac{9}{8}.
 ```
 
-Every $`0\lt p\leq1/128`$ admits an explicit receiver at $`n=2\lceil1/p\rceil`$. Each fixed $`C\gt \pi/2`$ admits an even block size $`n\sim C/p`$ for sufficiently small $p$. These receivers have nonzero-report probability $`O(\sqrt p)`$ uniformly in the input. The product of top eigenstates of $D$ has exact mean $`\sqrt p`$, so some input forces a nonzero-report probability at least $`\sqrt p`$.
+Every $`0\lt p\leq1/128`$ admits an explicit receiver at $`n=2\lceil1/p\rceil`$. The [spectral and bond mixture](hybrid_receiver.md) admits an even block size asymptotic to $`9/(8p)`$ for sufficiently small $p$. The [bond receiver alone](asymptotics.md) gives the coefficient $`\pi/2`$. These receivers have nonzero-report probability $`O(\sqrt p)`$ uniformly in the input. The product of top eigenstates of $D$ has exact mean $`\sqrt p`$, so some input forces a nonzero-report probability at least $`\sqrt p`$.
 
 At zero drive the device outputs zero using one copy. At $`p=1`$, measuring $Z$ on one copy with labels $+1$ and $-1$ is exact. For $`0\lt p\lt 1`$ a two-copy receiver is possible precisely for $`1/3\leq p\leq2/3`$. The [finite optimization](spin_program.md) gives this characterization.
 
