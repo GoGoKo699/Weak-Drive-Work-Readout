@@ -1,6 +1,6 @@
 # From Watrous to weak-drive work readout
 
-The experiment begins with a qubit in an unknown state and a known drive. We want one work label that agrees with two-point energy measurements on energy-diagonal inputs, while its mean still includes the energy change due to coherence. John Watrous’s *The Theory of Quantum Information* supplies the operator and measurement language needed to express those requirements precisely.
+The experiment begins with a qubit in an unknown state and a known drive. We want one work label that agrees with two-point energy measurements on energy-diagonal inputs, while its mean still includes the energy change due to coherence. We also ask for a pair of labels that preserves the undisturbed initial and final energy statistics separately. John Watrous’s *The Theory of Quantum Information* supplies the operator and measurement language needed to express these requirements.
 
 ## The source and reading route
 
@@ -24,7 +24,7 @@ For a general input, the change in expected energy of the unitary evolution befo
 
 Consider $`p=1/2`$. Measure $`H`$ on the first preparation. Apply $`U_{1/2}`$ to the second and measure $`H`$ on that preparation. Report the second energy minus the first. Every run consumes two preparations and emits one work value.
 
-For a diagonal input with excited population $`q`$, the first energy equals one with probability $`q`$. The second energy is a fair bit on every such input because half mixing takes either basis state to a vector with equal energy populations. Independence gives $`\Pr(+1)=(1-q)/2`$ and $`\Pr(-1)=q/2`$, exactly the TPM probabilities.
+For a diagonal input with excited population $`x`$, the first energy equals one with probability $`x`$. The second energy is a fair bit on every such input because half mixing takes either basis state to a vector with equal energy populations. Independence gives $`\Pr(+1)=(1-x)/2`$ and $`\Pr(-1)=x/2`$, exactly the TPM probabilities.
 
 Compare the mixed input $`I/2`$ with the coherent input $`|+\rangle=(|0\rangle+|1\rangle)/\sqrt{2}`$. They have identical energy populations. The drive sends $`|+\rangle`$ to $`|0\rangle`$, giving the coherent row below.
 
@@ -46,5 +46,30 @@ At the maximally mixed input, exact TPM fixes the normalized trace of $`E_++E_-`
 One construction forms positive effects from squared collective operators. Design the squares so their diagonal entries match TPM and their difference gives $`M`$. The sum still has to fit below identity so that the remaining effect represents work zero. The second construction organizes the task in spin sectors and places rank-one effects on pairs of neighboring spin levels. Each pair contributes the required off-diagonal entry. The diagonal additions match TPM after averaging over total spin at each fixed energy. This receiver retains inverse-flip-probability copy scaling and makes the probability of a nonzero report vanish as the drive weakens. [Receiver constructions](../science/receivers.md)
 
 For a two-copy illustration of the sector average, the one-excitation space is spanned by $`|01\rangle`$ and $`|10\rangle`$. Its two spin vectors are their normalized symmetric and antisymmetric combinations. An operator diagonal in these spin vectors has the same computational-basis diagonal entry on both basis states, equal to the average of the two spin-basis diagonal values. The calibration budget therefore constrains the average at the given energy count. [Spin-block program](../science/spin_program.md)
+
+## Keeping both energies
+
+At $`p=1/4`$, try measuring the two energies on independent copies of the fully mixed state. Both readings are fair. Each pair has probability $`1/4`$. The TPM target has the same marginals, yet it assigns $`3/8`$ to each unchanged pair and $`1/8`$ to each change. Getting the marginals right leaves a correlation to determine.
+
+In the notation of subsection 2.3.1, use a measurement $`\mu(i,b)`$ with a two-bit outcome. Sum its row with $`i=1`$ to get the initial excited effect, and its column with $`b=1`$ to get the final excited effect. If a preliminary measurement has too few changes, the following transfer preserves every row sum and column sum.
+
+| Initial label | Final 0 | Final 1 |
+|---|---:|---:|
+| 0 | Subtract F | Add F |
+| 1 | Add F | Subtract F |
+
+For probabilities, both unchanged entries must cover the subtraction. For effects, both unchanged matrices must dominate the same positive matrix $`F`$ on **every vector**. This is where an operator inequality is stronger than a check of the diagonals.
+
+The [joint receiver](../science/joint_receiver.md) achieves that margin by treating different total spins separately. A high spin acts like a symmetric group of qubits. Measure one energy fraction on each half, then compare both fractions with one uniformly random threshold. If the fractions are $`1/4`$ and $`3/4`$, the threshold lies between them half the time. The resulting pair is 11 with probability $`1/4`$, 01 with probability $`1/2`$ and 00 with probability $`1/4`$. This is one conditional step of the construction. After averaging within an energy layer, the receiver adds the necessary changes by the transfer above.
+
+## A layer with one excitation
+
+Take $`p=1/4`$ and $`n=96`$. The layer containing one excitation has magnetization 47. One spin-48 vector and 95 spin-47 vectors make up this layer. The target probability for 10 is $`p/96=1/384`$.
+
+At spin 47 all 94 qubits of the symmetric representation start in zero. The initial half cannot produce a one, so the provisional 10 probability is zero. At spin 48 the initial half contains the excitation with probability $`1/2`$. In that event its fraction is $`1/48`$, while the second half starts in all zeros. For 10 the final half must record no ones, with probability $`(3/4)^{48}`$, and the threshold must fall below $`1/48`$. The provisional 10 probability at spin 48 is therefore $`(3/4)^{48}/96`$.
+
+Averaging over all 96 vectors gives a 10 probability of $`(3/4)^{48}/96^2`$. Let $`C`$ be the shortfall from $`1/384`$. Spin 48 has no reserved weight. Each spin-47 vector gets a transfer of $`96C/95`$, less than its available $`1/96`$. This raises the layer probability by exactly $`C`$. Both marginals remain fixed, so the complete layer table in order 00, 01, 10, 11 becomes $`(285,95,1,3)/384`$.
+
+The [operator proof](../science/joint_receiver.md#completing-the-joint-measurement) controls these transfers in all layers simultaneously. The [finite checks](../verification/README.md) include all 49 spin blocks for this example.
 
 The source supplies POVMs, norms and the theory of permutation-invariant operators. The thermodynamic calibration conditions, copy law, receiver normalizations and weak-drive estimates are proved in the project’s scientific account.

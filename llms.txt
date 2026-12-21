@@ -1,21 +1,22 @@
 # Weak-Drive Work Readout
 
-> A known weak qubit drive admits an exactly calibrated, unbiased work readout with an input copy budget proportional to the inverse flip probability.
+> A known qubit drive admits a positive joint readout of the two energy labels on independent copies of an unknown state. The marginals are exact on all inputs, and the full two-point joint table is exact on energy-diagonal inputs. Near the identity or swap the number of copies grows inversely with the smaller transition probability.
 
 ## Scientific account
 
-- [Model and theorems](science/model.md): source promise, work labels, exact TPM calibration, exact mean and reported bounds.
-- [Trace-norm converse](science/converse.md): symmetrized first moment, fair-sign formula and conditional coherent score.
-- [Receivers](science/receivers.md): constructive quadratic and alternating spin methods, finite budget and streaming implementation.
-- [Weak-drive asymptotics](science/asymptotics.md): geometric and exponential limits for spin weights.
-- [Spectral and bond mixture](science/hybrid_receiver.md): the improved asymptotic copy coefficient.
-- [Spin-block program](science/spin_program.md): exact finite optimization, dual, two-copy solution and the separate-energy marginal test.
-- [Related work](references/RELATED_WORK.md): same-drive no-go, two-copy receivers, and the identity-drive limit.
+- [Model and theorems](science/model.md) separates the three work values from the four possible pairs of energy labels.
+- [Joint receiver](science/joint_receiver.md) gives the full theorem for both labels, spin-sector construction, diagonal correction, positivity proof, aligned disagreement and resource costs.
+- [Trace-norm converse](science/converse.md) derives the symmetrized first moment and fair-sign formula. Subtracting the aligned bits gives the lower bound for pairs.
+- [Receivers](science/receivers.md) describes the quadratic and alternating spin methods for work values, finite budget and streaming implementation.
+- [Weak-drive asymptotics](science/asymptotics.md) derives geometric and exponential limits for spin weights.
+- [Spectral and bond mixture](science/hybrid_receiver.md) improves the asymptotic sufficient coefficient for three work values only.
+- [Spin-block program](science/spin_program.md) gives exact finite optimization, dual, two-copy solution and a failed attempt to split the zero-work effect.
+- [Related work](references/RELATED_WORK.md) compares the fixed-budget obstruction, two-copy receivers, source information and identity-drive limit.
 
 ## Learning and verification
 
-- [Learning route](learning/README.md): educational source, bridge and worked example.
-- [Milestone map](learning/MILESTONES.md): 30 conceptual targets with dependencies.
-- [Reproduction](verification/README.md): executable checks, input requirements and evidence limits.
+- [Learning route](learning/README.md) links the Watrous bridge and worked examples.
+- [Milestone map](learning/MILESTONES.md) gives 30 conceptual targets with dependencies.
+- [Reproduction](verification/README.md) covers executable checks, expected outputs and numerical limits.
 
-Use the three-outcome work model when drawing resource conclusions. The program for two individual energy marginals imposes additional operator constraints.
+A pair is a statistical output derived from many preparations. The receiver makes no state restoration claim. The exact leading copy coefficients remain open.

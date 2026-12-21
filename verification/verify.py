@@ -2,6 +2,8 @@
 """Check finite-copy work POVM identities with standard-library arithmetic."""
 
 from fractions import Fraction
+from pathlib import Path
+from runpy import run_path
 from math import comb, isqrt, sqrt
 
 
@@ -237,3 +239,4 @@ if __name__ == "__main__":
     check_simple_receiver()
     check_bond_receiver()
     check_alternating_receiver()
+    run_path(str(Path(__file__).with_name("joint.py")), run_name="__main__")

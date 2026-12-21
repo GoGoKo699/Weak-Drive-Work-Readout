@@ -6,7 +6,13 @@ Perarnau-Llobet, Bäumer, Hovhannisyan, Huber, and Acín formulate compatibility
 
 Wu and colleagues experimentally implement the earlier two-copy receiver. Its weak-drive scheme retains the fraction $`\sqrt{p/(1-p)}`$ of the coherent mean alongside the calibrated diagonal probabilities. The present subcritical bound quantifies how that fraction grows with copy count. [Science Advances 5, eaav4944 (2019), Eq. 8](https://arxiv.org/pdf/1903.02011)
 
-Wu, Bäumer, Tang, Hovhannisyan, Perarnau-Llobet, Xiang, Li, and Guo optimize a two-copy joint readout that also requires the initial and final energy marginals. The zero-backaction interval is $`1/3\leq p\leq2/3`$. The present exact two-copy calculation recovers the same interval for the three-outcome work problem. In the weak regime our constructive theorem controls the work law and its mean with a growing input block. [Physical Review Letters 125, 210401 (2020), theoretical framework and Appendix B](https://arxiv.org/pdf/2011.09100)
+## Two separate energy labels
+
+Wu, Bäumer, Tang, Hovhannisyan, Perarnau-Llobet, Xiang, Li, and Guo require the classical joint distribution for diagonal inputs and the initial marginal for all inputs. They optimize the accuracy of the final marginal on two identical preparations. In the interior $`0\lt p\lt1`$, exact recovery occurs precisely for $`1/3\le p\le2/3`$. [Physical Review Letters 125, 210401 (2020), Eqs. (2)–(6), discussion following Eq. (6) and Appendix B](https://arxiv.org/pdf/2011.09100)
+
+The [two-copy calculation](../science/spin_program.md#two-identical-copies) recovers that interval even when the receiver need only give work values. The [joint receiver](../science/joint_receiver.md) allows the block size to depend on the supplied drive and achieves both marginals exactly at every transition probability. Near either commuting endpoint the required count grows inversely with the smaller transition probability. This order of quantifiers is consistent with the fixed-budget obstruction of Perarnau-Llobet et al.
+
+Micadei, Landi and Lutz recover multi-time path probabilities with a Bayesian-network protocol. Their comparison to work measurements assumes that the eigenbasis of the source state has been determined. The joint receiver here knows the energy projectors and the drive, uses no source eigenbasis, and emits a pair on every trial. [Extracting Bayesian networks from multiple copies of a quantum system, arXiv:2103.14570v2, p. 3](https://arxiv.org/pdf/2103.14570)
 
 ## The identity-drive limit
 
