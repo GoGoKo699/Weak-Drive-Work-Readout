@@ -1,6 +1,6 @@
 # Project understanding map
 
-The 30 milestones follow the science from qubit energy and measurement to a collective receiver with quantified copy cost. The first 12 connect the physical and mathematical prerequisites into one operational question. The remaining 18 develop the lower bound, the two receivers, and the interpretation of the exact work statistics. The [Watrous bridge](WATROUS_BRIDGE.md) gives the chapter-level reading route and a complete example.
+The 30 milestones follow the science from qubit energy and measurement to a collective receiver with quantified copy cost. The first 12 connect the physical and mathematical prerequisites into one operational question. The remaining 18 develop the lower bound, the work receivers and the additional positivity constraints that arise when both energy labels must be returned. The [Watrous bridge](WATROUS_BRIDGE.md) gives the chapter-level reading route and a complete example.
 
 | Phase | Milestones | Connection established |
 |---|---|---|
@@ -8,7 +8,7 @@ The 30 milestones follow the science from qubit energy and measurement to a coll
 | Background | [M07](#m07-trace-norm-and-operator-norm)–[M12](#m12-the-full-operational-task) | Norms, permutation symmetry and spin layers for the complete model |
 | Results | [M13](#m13-identifying-the-averaged-mean-operator)–[M16](#m16-finite-copy-feasibility-at-half-mixing) | Positivity, a random-walk spectrum and finite-copy feasibility |
 | Results | [M17](#m17-building-signed-effects-from-squares)–[M24](#m24-a-streaming-measurement-route) | The square and spin receivers and their resource guarantees |
-| Results | [M25](#m25-exact-finite-copy-feasibility)–[M30](#m30-the-complete-measurement-result) | Exact optimization, scope, verification and synthesis |
+| Results | [M25](#m25-exact-finite-copy-feasibility)–[M30](#m30-the-complete-measurement-result) | Finite feasibility, joint records, proof checks and synthesis |
 
 ## Background and preliminaries
 
@@ -16,7 +16,7 @@ The 30 milestones follow the science from qubit energy and measurement to a coll
 
 **Central question.** What does one work label represent?
 
-**Understanding target.** Fix the energy gap as the unit and interpret the labels −1, 0 and +1 as energy differences of one driven qubit. Explain why two energy histories give the same zero label.
+**Understanding target.** Fix the energy gap as the unit and interpret the labels −1, 0 and +1 as energy differences of one driven qubit. Explain why 00 and 11 give the same zero label for a cyclic drive and why a pair of bits distinguishes them.
 
 **Dependencies.** None.
 
@@ -148,7 +148,7 @@ The 30 milestones follow the science from qubit energy and measurement to a coll
 
 **Central question.** Which promises and metrics define the resource question?
 
-**Understanding target.** State the two calibration requirements, the known drive, the independent copies, the three output values and the copy count charged per run.
+**Understanding target.** State the known drive, independent preparation promise and copy cost. Give the exact mean and diagonal TPM requirements for three work values. Then specify the joint TPM table and two marginal requirements for a pair of bits.
 
 **Dependencies.** [M02](#m02-a-known-drive-and-its-flip-probability), [M05](#m05-the-undisturbed-mean), [M06](#m06-the-two-nonzero-effects), [M11](#m11-calibration-across-one-energy-layer).
 
@@ -334,42 +334,42 @@ The 30 milestones follow the science from qubit energy and measurement to a coll
 
 **Dependencies.** [M01](#m01-energy-and-work-labels), [M06](#m06-the-two-nonzero-effects), [M12](#m12-the-full-operational-task), [M25](#m25-exact-finite-copy-feasibility).
 
-**Conceptual connection.** Read a claim for coarse work outcomes with its actual output alphabet and identify what evidence would establish the joint-record variant.
+**Conceptual connection.** Explain why the negative minor for the alternating receiver blocks a direct split of its zero effect. Relate both extra matrix inequalities to the two unchanged outcomes.
 
-**Sources.** [Work model](../science/model.md) · [Spin-block program](../science/spin_program.md).
+**Sources.** [Work model](../science/model.md) · [Spin-block program](../science/spin_program.md#separately-calibrated-energy-marginals).
 
-### M28 The scope of the earlier no-go theorem
+### M28 Getting both marginals right
 
-**Central question.** What does the fixed-budget obstruction imply about weak drives?
+**Central question.** How can a receiver supply exact energy marginals without using too much probability for changes?
 
-**Understanding target.** Follow the order of quantifiers in the fixed-budget obstruction and explain how receiver size depending on the known drive leads to the present resource question.
+**Understanding target.** Explain why the positive and negative spectral parts fit at low spin. At high spin, use symmetry to compress two half-sample energy readings and a shared random threshold to couple them. Recover the one-bit probabilities in each sector.
 
-**Dependencies.** [M12](#m12-the-full-operational-task), [M15](#m15-a-random-walk-in-the-spectrum), [M18](#m18-completing-the-three-outcome-measurement), [M23](#m23-normalization-and-the-optimal-reporting-exponent).
+**Dependencies.** [M10](#m10-spin-sectors-and-magnetic-levels), [M16](#m16-finite-copy-feasibility-at-half-mixing), [M22](#m22-central-and-outer-energy-layers), [M27](#m27-resolving-the-separate-energy-records).
 
-**Conceptual connection.** Distinguish the work-law theorem from a differentiable, fixed-interface construction at the identity drive.
+**Conceptual connection.** Relate a low probability of disagreement to the ability to match the correlations required by the full two-point table. Explain why measuring on two independent copies alone misses those correlations away from half mixing.
 
-**Sources.** [Work model](../science/model.md) · [Copy converse](../science/converse.md) · [Receiver constructions](../science/receivers.md).
+**Sources.** [Joint construction](../science/joint_receiver.md#marginals-within-each-spin) · [Energy pair example](WATROUS_BRIDGE.md#keeping-both-energies).
 
-### M29 What the checks establish
+### M29 Completing the four effects
 
-**Central question.** How should proof bounds and finite computations be read together?
+**Central question.** How can a correction change the correlation without changing either marginal?
 
-**Understanding target.** Identify what the receiver identities and copy converse prove for a range of parameters and what exact or numerical examples verify at selected values.
+**Understanding target.** Bound the less frequent change by tracing the ladder operator in each layer. Explain why the two changes have equal shortfalls, how to distribute them across spins, and why the two unchanged effects remain positive on superpositions. Treat the two extreme layers separately.
 
-**Dependencies.** [M16](#m16-finite-copy-feasibility-at-half-mixing), [M22](#m22-central-and-outer-energy-layers), [M25](#m25-exact-finite-copy-feasibility), [M26](#m26-feasibility-evidence-and-converse-certificates).
+**Dependencies.** [M11](#m11-calibration-across-one-energy-layer), [M21](#m21-filling-the-diagonal-calibration-budget), [M26](#m26-feasibility-evidence-and-converse-certificates), [M28](#m28-getting-both-marginals-right).
 
-**Conceptual connection.** Separate the established copy exponent and response guarantee from the sharp leading constant and hardware implementation cost.
+**Conceptual connection.** Check all four probabilities in the one-excitation example. Compare the proof of positivity with the finite numerical tests of the full matrices.
 
-**Sources.** [Copy converse](../science/converse.md) · [Receiver constructions](../science/receivers.md) · [Spin-block program](../science/spin_program.md).
+**Sources.** [Layer bound](../science/joint_receiver.md#the-budget-in-an-energy-layer) · [Correction](../science/joint_receiver.md#completing-the-joint-measurement) · [Worked layer](WATROUS_BRIDGE.md#a-layer-with-one-excitation) · [Checks](../verification/README.md).
 
 ### M30 The complete measurement result
 
-**Central question.** How do calibration, signed response and resources fit into one account?
+**Central question.** What becomes possible when the number of preparations can depend on the drive?
 
-**Understanding target.** State the problem and both resource conclusions, explain how positivity causes the copy lower bound, and describe how one explicit receiver meets the calibration and response requirements.
+**Understanding target.** Recover the lower bound for a pair by subtracting the aligned bits. State both copy laws, explain the commuting endpoints and identify the rare event near a swap. Distinguish the proven scaling from the open leading coefficients and the cost of building a precise device.
 
-**Dependencies.** [M12](#m12-the-full-operational-task), [M15](#m15-a-random-walk-in-the-spectrum), [M18](#m18-completing-the-three-outcome-measurement), [M23](#m23-normalization-and-the-optimal-reporting-exponent), [M24](#m24-a-streaming-measurement-route), [M27](#m27-resolving-the-separate-energy-records), [M28](#m28-the-scope-of-the-earlier-no-go-theorem), [M29](#m29-what-the-checks-establish).
+**Dependencies.** [M12](#m12-the-full-operational-task), [M15](#m15-a-random-walk-in-the-spectrum), [M18](#m18-completing-the-three-outcome-measurement), [M23](#m23-normalization-and-the-optimal-reporting-exponent), [M24](#m24-a-streaming-measurement-route), [M29](#m29-completing-the-four-effects).
 
-**Conceptual connection.** Use the result to decide what happens when the available copy count is fixed while the known drive gets weaker, and what can be recovered when it grows with inverse flip probability.
+**Conceptual connection.** Reconcile the fixed-budget obstruction with the existence of a finite state-independent receiver for every known qubit drive. Explain what a pair of classical labels says about marginal statistics and what it leaves unspecified about the state after measurement.
 
-**Sources.** [Work model](../science/model.md) · [Copy converse](../science/converse.md) · [Receiver constructions](../science/receivers.md) · [Spin-block program](../science/spin_program.md).
+**Sources.** [Work model](../science/model.md) · [Copy converse](../science/converse.md) · [Joint receiver](../science/joint_receiver.md) · [Attribution and scope](../references/RELATED_WORK.md).
