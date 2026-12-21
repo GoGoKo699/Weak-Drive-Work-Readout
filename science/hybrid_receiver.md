@@ -26,7 +26,7 @@ in any computational word of that layer. For a sequence of layers with $`z\to z_
 The limiting spectral expectation is increasing for nonnegative $`z_0`$. At $`z_0=77/100`$, put $`a=Cz_0^2/2\lt0.334`$. The Gaussian integral gives the expectation as $`\sqrt{2/(\pi C)}[e^{-a}+2a\int_0^1e^{-at^2}\,dt]`$. Upper Taylor bounds through fourth and second order for the two exponentials, respectively, bound it by
 
 ```math
-\sqrt{\frac{2}{\pi C}}
+\sqrt{2/(\pi C)}
 \left(1+a-\frac{a^2}{6}+\frac{a^3}{30}+\frac{a^4}{24}\right)
 \lt 0.753\cdot1.318\lt1.
 ```
