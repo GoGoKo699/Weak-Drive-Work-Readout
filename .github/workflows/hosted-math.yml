@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 45
     env:
       CAPTURE_REVISION: 'f30958e94256d3ffb8d602077786c51e8cff60c0'
-      PROOF_PAGE: 'science/common_limit.md'
+      PROOF_PAGE: 'learning/MILESTONES.md'
     steps:
       - name: Check out validation helper source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
