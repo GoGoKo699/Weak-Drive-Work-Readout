@@ -16,7 +16,13 @@ Micadei, Landi and Lutz recover multi-time path probabilities with a Bayesian-ne
 
 ## The identity-drive limit
 
-Hovhannisyan and Imparato study positive work distributions under exact energy balance, no work for an untouched Hamiltonian, and fluctuation-theorem compatibility. Their Lemma 2 assumes differentiability in the unitary at the identity for fixed outcome labels. Here the number of inputs depends on the drive. The uniform vanishing probability is of order the absolute rotation angle, and the construction uses a changing block dimension. [Quantum 8, 1336 (2024), Section 3.2](https://doi.org/10.22331/q-2024-05-06-1336)
+Hovhannisyan and Imparato study positive work distributions under exact energy balance, no work for an untouched Hamiltonian, and fluctuation-theorem compatibility. Their Lemma 2 assumes differentiability in the unitary at the identity for fixed outcome labels. Here the number of inputs depends on the drive. The finite joint construction gives a uniform change probability of order the absolute rotation angle and uses a changing block dimension. The [construction attaining the copy limit](../science/polar_receiver.md#how-frequently-do-the-labels-differ) has a different coherent-input limit. [Quantum 8, 1336 (2024), Section 3.2](https://doi.org/10.22331/q-2024-05-06-1336)
+
+## Spin limits and exact calibration
+
+Guţă and Kahn derive the spin decomposition of qubit product states, the geometric weights within each spin and the large-spin limit to a thermal oscillator. See [Physical Review A 73, 052108 (2006), Sections IV and V](https://arxiv.org/pdf/quant-ph/0512075). Their local asymptotic normality theorem transfers statistical experiments with vanishing approximation error. The [common coefficient](../science/common_limit.md) uses the geometric limit twice. A diagonal test in the work problem produces a weighted tridiagonal matrix. The same weights reappear when averaging over spins inside one energy layer. This permits a positive construction using the finite weighted matrices.
+
+The resulting measurement has exact marginals and exact calibration for every sufficiently small positive drive at each fixed coefficient above the threshold. This uses a [shared subtraction near the poles](../science/polar_receiver.md) and a final layer correction. Approximate transfer of experiments alone leaves those finite equalities and the positivity of both unchanged effects to be established.
 
 ## Mathematical ingredients
 

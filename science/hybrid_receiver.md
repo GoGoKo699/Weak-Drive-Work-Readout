@@ -1,6 +1,6 @@
 # A spectral and bond receiver
 
-A spin-dependent mixture improves the asymptotic upper coefficient to $`9/8`$. It retains the exact mean, exact two-point calibration and a uniform $`O(\sqrt p)`$ nonzero-report probability. The explicit finite-budget guarantee remains in the [bond construction](receivers.md).
+For work measurements with uniformly rare reports, a spin-dependent mixture improves the asymptotic upper coefficient to $`9/8`$. It retains the exact mean, exact two-point calibration and a uniform $`O(\sqrt p)`$ nonzero-report probability. The explicit finite-budget guarantee remains in the [bond construction](receivers.md).
 
 Fix $`C=9/8`$ and take $`n=2\lceil C/(2p)\rceil`$. Write $`M_j`$ for the required mean operator on the spin-$`j`$ block. The two pairs of positive effects used below each have difference $`M_j`$.
 
@@ -8,6 +8,8 @@ Fix $`C=9/8`$ and take $`n=2\lceil C/(2p)\rceil`$. Write $`M_j`$ for the require
 - The bond pair uses the alternating split and the minimal common correction $`h_0(j,m)`$ from the [bond construction](receivers.md). Stop before subtracting its conditional mean. The diagonal of its sum is $`f_{\mathrm b}(j,m)=\max(d_r,p|2m/n|)`$ in the notation there.
 
 Let $`\chi`$ be the function that is zero up to $`3/4`$, one from $`77/100`$ onwards, and linear between. In each block mix the spectral pair with the bond pair, using bond weight $`\chi(2j/n)`$. Write $`f(j,m)`$ for the diagonal of the resulting sum. We show $`\mathbb E_m f\leq p`$ in every magnetic layer for sufficiently small $`p`$. Adding $`(p-\mathbb E_m f)/2`$ to both diagonals on that layer then gives layer means $`p(1/2\pm m/n)`$ and leaves the exact difference. The final sum has norm $`O(\sqrt p)`$. Indeed, the spectral sum has norm at most $`\sqrt p`$, the unnormalized bond sum has absolute row sums at most $`p+4u_*`$ with $`u_*\leq s(n+1)/(2n)`$, and the final common additions total at most $`p`$. Thus the leftover zero effect is positive and the stated report bound holds.
+
+The [common copy law](common_limit.md) lowers the sufficient asymptotic coefficient to at most one for exact calibration and mean alone. Its different [change frequency](polar_receiver.md#how-frequently-do-the-labels-differ) on coherent inputs explains the usefulness of this mixture.
 
 ## Spectral diagonal budget
 

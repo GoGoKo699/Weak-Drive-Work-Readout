@@ -36,7 +36,7 @@ For the lower bound, subtract the two aligned bits. The result obeys the [three-
 \ge \frac{2}{\pi}.
 ```
 
-Here $`n_{\mathrm{pair}}`$ is the least number of copies for the four-outcome task. The construction below gives a limsup at most 24. The optimal coefficient remains open. The sharper [sufficient coefficient for the three work labels](hybrid_receiver.md) does not automatically apply to a pair of labels. The [negative minor for the alternating receiver](spin_program.md#separately-calibrated-energy-marginals) shows why splitting a zero outcome requires care.
+Here $`n_{\mathrm{pair}}`$ is the least number of copies for the four-outcome task. The [common limit theorem](common_limit.md) identifies its leading coefficient with the optimum for work alone, at most one. The construction below gives an explicit finite budget and also controls change frequency uniformly. The [three-label mixture](hybrid_receiver.md) guarantees rare changes for work alone. The [negative minor for the alternating receiver](spin_program.md#separately-calibrated-energy-marginals) shows why splitting a zero outcome requires care.
 
 ## Marginals within each spin
 

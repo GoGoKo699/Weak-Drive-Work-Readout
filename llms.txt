@@ -5,11 +5,13 @@
 ## Scientific account
 
 - [Model and theorems](science/model.md) separates the three work values from the four possible pairs of energy labels.
-- [Joint receiver](science/joint_receiver.md) gives the full theorem for both labels, spin-sector construction, diagonal correction, positivity proof, aligned disagreement and resource costs.
+- [Common copy limit](science/common_limit.md) proves that both copy counts have the same leading coefficient between 2/π and 1. It gives the tridiagonal formula, converse, interior measurement and mixture proof.
+- [Polar construction](science/polar_receiver.md) proves positivity of the common subtraction, the minority budget and the coherent-input change rate.
+- [Finite joint receiver](science/joint_receiver.md) gives the full theorem for both labels, spin-sector construction, diagonal correction, positivity proof, aligned disagreement and resource costs.
 - [Trace-norm converse](science/converse.md) derives the symmetrized first moment and fair-sign formula. Subtracting the aligned bits gives the lower bound for pairs.
 - [Receivers](science/receivers.md) describes the quadratic and alternating spin methods for work values, finite budget and streaming implementation.
 - [Weak-drive asymptotics](science/asymptotics.md) derives geometric and exponential limits for spin weights.
-- [Spectral and bond mixture](science/hybrid_receiver.md) improves the asymptotic sufficient coefficient for three work values only.
+- [Spectral and bond mixture](science/hybrid_receiver.md) gives a sufficient coefficient of 9/8 for work values with uniformly vanishing change probability.
 - [Spin-block program](science/spin_program.md) gives exact finite optimization, dual, two-copy solution and a failed attempt to split the zero-work effect.
 - [Related work](references/RELATED_WORK.md) compares the fixed-budget obstruction, two-copy receivers, source information and identity-drive limit.
 
@@ -19,4 +21,4 @@
 - [Milestone map](learning/MILESTONES.md) gives 30 conceptual targets with dependencies.
 - [Reproduction](verification/README.md) covers executable checks, expected outputs and numerical limits.
 
-A pair is a statistical output derived from many preparations. The receiver makes no state restoration claim. The exact leading copy coefficients remain open.
+A pair is a statistical output derived from many preparations. The receiver makes no state restoration claim. A closed form for the common coefficient and the best cost with an added uniform change-frequency requirement remain open.

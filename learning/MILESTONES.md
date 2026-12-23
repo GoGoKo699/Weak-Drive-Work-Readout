@@ -8,7 +8,7 @@ The 30 milestones follow the science from qubit energy and measurement to a coll
 | Background | [M07](#m07-trace-norm-and-operator-norm)–[M12](#m12-the-full-operational-task) | Norms, permutation symmetry and spin layers for the complete model |
 | Results | [M13](#m13-identifying-the-averaged-mean-operator)–[M16](#m16-finite-copy-feasibility-at-half-mixing) | Positivity, a random-walk spectrum and finite-copy feasibility |
 | Results | [M17](#m17-building-signed-effects-from-squares)–[M24](#m24-a-streaming-measurement-route) | The square and spin receivers and their resource guarantees |
-| Results | [M25](#m25-exact-finite-copy-feasibility)–[M30](#m30-the-complete-measurement-result) | Finite feasibility, joint records, proof checks and synthesis |
+| Results | [M25](#m25-exact-finite-copy-feasibility)–[M30](#m30-the-complete-measurement-result) | Finite feasibility, joint records and the common copy limit |
 
 ## Background and preliminaries
 
@@ -318,13 +318,13 @@ The 30 milestones follow the science from qubit energy and measurement to a coll
 
 **Central question.** What makes a finite-copy bound independently testable?
 
-**Understanding target.** Interpret a constructive positive solution as feasibility evidence and a separating dual inequality as a certificate of impossibility. Keep roundoff-sensitive numerical output distinct from an exact certificate.
+**Understanding target.** Interpret a constructive positive solution as feasibility evidence and a separating dual inequality as a certificate of impossibility. Sandwich the mean between square roots of a diagonal product state and obtain the weighted trace-norm test. Derive the geometric level weights from the two populations.
 
 **Dependencies.** [M14](#m14-using-the-mixed-state-calibration-budget), [M15](#m15-a-random-walk-in-the-spectrum), [M18](#m18-completing-the-three-outcome-measurement), [M25](#m25-exact-finite-copy-feasibility).
 
-**Conceptual connection.** Explain why a finite check helps diagnose a mechanism without settling a limiting coefficient.
+**Conceptual connection.** Relate the finite principal matrices to the tridiagonal limit. Explain why a fixed-size numerical check alone cannot evaluate the coefficient.
 
-**Sources.** [Spin-block program](../science/spin_program.md) · [Copy converse](../science/converse.md).
+**Sources.** [Spin-block program](../science/spin_program.md) · [Copy converse](../science/converse.md) · [Weighted diagonal tests](../science/common_limit.md#necessity-for-a-work-value).
 
 ### M27 Resolving the separate energy records
 
@@ -342,13 +342,13 @@ The 30 milestones follow the science from qubit energy and measurement to a coll
 
 **Central question.** How can a receiver supply exact energy marginals without using too much probability for changes?
 
-**Understanding target.** Explain why the positive and negative spectral parts fit at low spin. At high spin, use symmetry to compress two half-sample energy readings and a shared random threshold to couple them. Recover the one-bit probabilities in each sector.
+**Understanding target.** Explain why the positive and negative spectral parts fit at low spin. At high spin, use symmetry to compress two half-sample energy readings and a shared random threshold to couple them. Recover the one-bit probabilities in each sector. For the sharp copy limit, explain why undoing the diagonal weights after taking positive parts attains the weighted trace-norm bound on the interior levels.
 
 **Dependencies.** [M10](#m10-spin-sectors-and-magnetic-levels), [M16](#m16-finite-copy-feasibility-at-half-mixing), [M22](#m22-central-and-outer-energy-layers), [M27](#m27-resolving-the-separate-energy-records).
 
 **Conceptual connection.** Relate a low probability of disagreement to the ability to match the correlations required by the full two-point table. Explain why measuring on two independent copies alone misses those correlations away from half mixing.
 
-**Sources.** [Joint construction](../science/joint_receiver.md#marginals-within-each-spin) · [Energy pair example](WATROUS_BRIDGE.md#keeping-both-energies).
+**Sources.** [Joint construction](../science/joint_receiver.md#marginals-within-each-spin) · [Energy pair example](WATROUS_BRIDGE.md#keeping-both-energies) · [Interior levels](../science/common_limit.md#interior-construction).
 
 ### M29 Completing the four effects
 
@@ -358,18 +358,18 @@ The 30 milestones follow the science from qubit energy and measurement to a coll
 
 **Dependencies.** [M11](#m11-calibration-across-one-energy-layer), [M21](#m21-filling-the-diagonal-calibration-budget), [M26](#m26-feasibility-evidence-and-converse-certificates), [M28](#m28-getting-both-marginals-right).
 
-**Conceptual connection.** Check all four probabilities in the one-excitation example. Compare the proof of positivity with the finite numerical tests of the full matrices.
+**Conceptual connection.** Compare the two one-excitation examples. Derive the shared subtraction used near a pole and explain why it fits below both change effects before the final addition. Use the geometric tail to control the minority probability.
 
-**Sources.** [Layer bound](../science/joint_receiver.md#the-budget-in-an-energy-layer) · [Correction](../science/joint_receiver.md#completing-the-joint-measurement) · [Worked layer](WATROUS_BRIDGE.md#a-layer-with-one-excitation) · [Checks](../verification/README.md).
+**Sources.** [Layer bound](../science/joint_receiver.md#the-budget-in-an-energy-layer) · [Correction](../science/joint_receiver.md#completing-the-joint-measurement) · [Worked layer](WATROUS_BRIDGE.md#a-layer-with-one-excitation) · [Polar rule](../science/polar_receiver.md) · [Checks](../verification/README.md).
 
 ### M30 The complete measurement result
 
 **Central question.** What becomes possible when the number of preparations can depend on the drive?
 
-**Understanding target.** Recover the lower bound for a pair by subtracting the aligned bits. State both copy laws, explain the commuting endpoints and identify the rare event near a swap. Distinguish the proven scaling from the open leading coefficients and the cost of building a precise device.
+**Understanding target.** Recover the lower bound for a pair by subtracting the aligned bits. State both copy laws, explain the commuting endpoints and identify the rare event near a swap. Use the three spin ranges and the exact layer correction to recover both limits with the same coefficient. Explain what remains open about its closed form and the cost under uniformly rare changes.
 
 **Dependencies.** [M12](#m12-the-full-operational-task), [M15](#m15-a-random-walk-in-the-spectrum), [M18](#m18-completing-the-three-outcome-measurement), [M23](#m23-normalization-and-the-optimal-reporting-exponent), [M24](#m24-a-streaming-measurement-route), [M29](#m29-completing-the-four-effects).
 
-**Conceptual connection.** Reconcile the fixed-budget obstruction with the existence of a finite state-independent receiver for every known qubit drive. Explain what a pair of classical labels says about marginal statistics and what it leaves unspecified about the state after measurement.
+**Conceptual connection.** Reconcile the fixed-budget obstruction with the existence of a finite state-independent receiver for every known qubit drive. Explain why preserving both marginals has no leading copy penalty and why the two designs give different frequencies of change on coherent states.
 
-**Sources.** [Work model](../science/model.md) · [Copy converse](../science/converse.md) · [Joint receiver](../science/joint_receiver.md) · [Attribution and scope](../references/RELATED_WORK.md).
+**Sources.** [Work model](../science/model.md) · [Copy converse](../science/converse.md) · [Joint receiver](../science/joint_receiver.md) · [Common coefficient](../science/common_limit.md) · [Two zero histories](WATROUS_BRIDGE.md#the-price-of-keeping-the-two-zero-histories) · [Attribution and scope](../references/RELATED_WORK.md).
