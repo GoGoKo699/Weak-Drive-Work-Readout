@@ -72,4 +72,24 @@ Averaging over all 96 vectors gives a 10 probability of $`(3/4)^{48}/96^2`$. Let
 
 The [operator proof](../science/joint_receiver.md#completing-the-joint-measurement) controls these transfers in all layers simultaneously. The [finite checks](../verification/README.md) include all 49 spin blocks for this example.
 
+## The price of keeping the two zero histories
+
+A pair separates 00 from 11. Its two unchanged effects must remain positive, even when no such split was needed for a work value alone. To see why the extra requirement has no leading copy cost, connect three ideas from Watrous.
+
+1. **Trace norm.** For a diagonal product state $`T`$, multiply the two positive change effects on both sides by $`\sqrt T`$. The sum of their traces is the probability of a change, fixed to $`p`$. Their difference has trace norm at most that sum. Every diagonal population gives a test of this kind.
+2. **Permutations.** In a spin block the level $`r`$ steps below the top has probability proportional to $`h^r`$, with $`h`$ the excited-to-ground population ratio. For example, ground probability $`3/4`$ gives successive weights in the ratio $`1/3`$. The same geometric weights appear in the limit when averaging over spins at a fixed energy fraction. One calculation therefore guides both the lower bound and the receiver.
+3. **Positive parts.** On a finite group of levels with weight matrix $`W`$, take the positive and negative parts of the weighted mean matrix. Undo the weighting by multiplying both sides by $`W^{-1/2}`$. This preserves positivity and restores the required difference. The weighted cost of the two parts equals the trace norm used in the lower bound. The [interior construction](../science/common_limit.md#interior-construction) also handles the bonds at the ends of the group.
+
+Near a pole the cost of rare outcomes needs finer control. Consider the [polar rule](../science/polar_receiver.md) at $`n=100`$, $`p=0.0064`$, using the one-excitation layer alone. At top spin the initial measured site holds the excitation with probability $`1/100`$. Conditional on that event, the other site starts in zero, so the probability of final zero is $`1-p`$. Only one of the 100 layer vectors is at top spin. Before subtraction the layer average for 10 is $`(1-p)/100^2`$.
+
+| One-excitation event 10 | Layer probability |
+|---|---:|
+| Reading two sites directly | 0.00009936 |
+| Required by TPM | 0.00006400 |
+| After removing the shared positive part | 0.00006186 |
+
+The subtraction reduces each change probability by $`(3/8)/100^2`$ and increases both unchanged probabilities by the same amount. This reverses the direction of the transfer in the earlier example. There is now room to fill the small shortfall by the original transfer. This calculation tests a single layer. The [all-layer proof](../science/common_limit.md#combining-the-layers) requires a coefficient strictly above $`C_*`$ and a sufficiently small drive.
+
+Finally compare the two designs on a fully coherent input. The common threshold in the finite construction makes the chance of a change vanish uniformly. The [polar rule on a plus state](../science/polar_receiver.md#how-frequently-do-the-labels-differ) gives limiting probability one half. The shared copy coefficient refers to the stated calibration and marginal requirements.
+
 The source supplies POVMs, norms and the theory of permutation-invariant operators. The thermodynamic calibration conditions, copy law, receiver normalizations and weak-drive estimates are proved in the project’s scientific account.

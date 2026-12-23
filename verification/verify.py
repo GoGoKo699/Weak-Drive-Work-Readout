@@ -240,3 +240,4 @@ if __name__ == "__main__":
     check_bond_receiver()
     check_alternating_receiver()
     run_path(str(Path(__file__).with_name("joint.py")), run_name="__main__")
+    run_path(str(Path(__file__).with_name("common.py")), run_name="__main__")

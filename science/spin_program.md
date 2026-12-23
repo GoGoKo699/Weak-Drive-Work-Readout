@@ -67,4 +67,4 @@ The alternating receiver at $`np\to2`$ provides a boundary for this particular c
 \frac{(2-\sqrt2)(4-\sqrt6)}{16}-\frac18\lt 0 .
 ```
 
-The actual three-outcome effect remains positive. This minor rules out splitting its zero label into the two exact energy marginals at that budget. The [joint receiver](joint_receiver.md) meets the stronger constraints at the same inverse-probability order. It reserves a positive operator in each unchanged outcome before applying a common diagonal correction. The best leading coefficient for the pair remains open.
+The actual three-outcome effect remains positive. This minor rules out splitting its zero label into the two exact energy marginals at that budget. The [joint receiver](joint_receiver.md) meets the stronger constraints at the same inverse-probability order. It reserves a positive operator in each unchanged outcome before applying a common diagonal correction. The [common limit theorem](common_limit.md) uses weighted positive parts and a [joint correction at high spin](polar_receiver.md) to attain the optimal leading coefficient for both tasks.
